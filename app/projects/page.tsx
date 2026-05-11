@@ -20,7 +20,18 @@ export default function ProjectsPage() {
   useEffect(() => {
     fetch('/api/projects')
       .then((r) => r.json())
-      .then(setProjects)
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setProjects(data)
+        } else {
+          console.error('Failed to fetch projects:', data)
+          setProjects([])
+        }
+      })
+      .catch((err) => {
+        console.error('Error fetching projects:', err)
+        setProjects([])
+      })
       .finally(() => setLoading(false))
   }, [])
 
