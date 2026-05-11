@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080" />
+<title>Social Story</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: {{bgColor}};
+  }
+
+  #stage {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bg-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 800px 600px at 50% 30%, {{accentColor}}44 0%, transparent 70%),
+      radial-gradient(ellipse 600px 400px at 80% 80%, {{accentColor}}22 0%, transparent 60%);
+  }
+
+  /* Top brand bar */
+  .brand-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: {{accentColor}};
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  /* Logo */
+  .logo-wrap {
+    position: absolute;
+    top: 80px;
+    left: 80px;
+    opacity: 0;
+  }
+  .logo-wrap img {
+    height: 80px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* Tag */
+  .tag {
+    position: absolute;
+    top: 80px;
+    right: 80px;
+    background: {{accentColor}};
+    color: {{textColor}};
+    font-size: 28px;
+    font-weight: 700;
+    padding: 16px 32px;
+    border-radius: 50px;
+    letter-spacing: 1px;
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  /* Main headline */
+  .headline {
+    position: absolute;
+    left: 80px;
+    right: 80px;
+    top: 680px;
+    font-size: 120px;
+    font-weight: 900;
+    color: {{textColor}};
+    line-height: 1.0;
+    letter-spacing: -3px;
+    opacity: 0;
+    transform: translateY(40px);
+    word-break: break-word;
+  }
+
+  /* Body */
+  .body-text {
+    position: absolute;
+    left: 80px;
+    right: 80px;
+    top: 1080px;
+    font-size: 44px;
+    font-weight: 400;
+    color: {{textColor}};
+    opacity: 0.75;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  /* Bottom swipe hint */
+  .swipe-hint {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    opacity: 0;
+    text-align: center;
+    color: {{textColor}};
+    opacity: 0;
+  }
+  .swipe-arrow {
+    display: block;
+    font-size: 48px;
+    animation: bounce 1.5s ease-in-out infinite;
+  }
+  .swipe-label {
+    font-size: 28px;
+    opacity: 0.6;
+    margin-top: 8px;
+  }
+
+  /* Decorative lines */
+  .line-1, .line-2 {
+    position: absolute;
+    left: 80px;
+    width: 0;
+    height: 3px;
+    background: {{accentColor}};
+    border-radius: 2px;
+    opacity: 0.5;
+  }
+  .line-1 { top: 620px; }
+  .line-2 { top: 640px; opacity: 0.3; }
+
+  /* --- Animations --- */
+  @keyframes slideDown { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUpBody { from { opacity: 0; transform: translateY(30px); } to { opacity: 0.75; transform: translateY(0); } }
+  @keyframes lineExpand { from { width: 0; } to { width: 80px; } }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes swipeIn { from { opacity: 0; transform: translateX(-50%) translateY(20px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+  @keyframes tagDrop { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .brand-bar  { animation: slideDown 0.8s ease 0.2s forwards; }
+  .logo-wrap  { animation: fadeUp 0.6s ease 0.4s forwards; }
+  .tag        { animation: tagDrop 0.5s ease 0.6s forwards; }
+  .line-1     { animation: lineExpand 0.5s ease 0.8s forwards; }
+  .line-2     { animation: lineExpand 0.5s ease 1.0s forwards; }
+  .headline   { animation: fadeUp 0.8s ease 1.0s forwards; }
+  .body-text  { animation: fadeUpBody 0.8s ease 1.8s forwards; }
+  .swipe-hint { animation: swipeIn 0.6s ease 3.0s forwards; }
+</style>
+</head>
+<body>
+<div id="stage"
+     data-composition-id="social-story"
+     data-start="0"
+     data-width="1080"
+     data-height="1920">
+
+  <div class="bg-glow" data-start="0" data-duration="8" data-track-index="0"></div>
+
+  <div class="brand-bar" data-start="0.2" data-duration="7.8" data-track-index="1"></div>
+
+  <div class="logo-wrap" data-start="0.4" data-duration="7.6" data-track-index="2">
+    <img src="{{logoUrl}}" alt="Logo" onerror="this.parentElement.style.display='none'" />
+  </div>
+
+  <div class="tag" data-start="0.6" data-duration="7.4" data-track-index="2">NEW</div>
+
+  <div class="line-1" data-start="0.8" data-duration="7.2" data-track-index="3"></div>
+  <div class="line-2" data-start="1.0" data-duration="7.0" data-track-index="3"></div>
+
+  <div class="headline" data-start="1.0" data-duration="7.0" data-track-index="4">{{headline}}</div>
+
+  <div class="body-text" data-start="1.8" data-duration="6.2" data-track-index="5">{{body}}</div>
+
+  <div class="swipe-hint" data-start="3.0" data-duration="5.0" data-track-index="6">
+    <span class="swipe-arrow">↑</span>
+    <p class="swipe-label">Swipe up</p>
+  </div>
+
+</div>
+</body>
+</html>

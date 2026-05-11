@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080" />
+<title>Social Square</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: {{bgColor}};
+  }
+
+  #stage {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background gradient layer */
+  .bg-layer {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 80%, {{accentColor}}33 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, {{accentColor}}22 0%, transparent 60%);
+  }
+
+  /* Animated accent bar */
+  .accent-bar {
+    position: absolute;
+    left: 80px;
+    bottom: 200px;
+    width: 0;
+    height: 6px;
+    background: {{accentColor}};
+    border-radius: 3px;
+  }
+
+  /* Content */
+  .content {
+    position: absolute;
+    left: 80px;
+    right: 80px;
+    bottom: 220px;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .headline {
+    font-size: 88px;
+    font-weight: 800;
+    color: {{textColor}};
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+    word-break: break-word;
+  }
+
+  .subtext {
+    font-size: 36px;
+    font-weight: 400;
+    color: {{textColor}};
+    opacity: 0.75;
+    line-height: 1.4;
+  }
+
+  /* CTA badge */
+  .cta {
+    position: absolute;
+    right: 80px;
+    bottom: 80px;
+    background: {{accentColor}};
+    color: {{textColor}};
+    font-size: 28px;
+    font-weight: 700;
+    padding: 20px 40px;
+    border-radius: 60px;
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  /* Logo */
+  .logo-wrap {
+    position: absolute;
+    top: 80px;
+    left: 80px;
+    opacity: 0;
+  }
+
+  .logo-wrap img {
+    height: 72px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* Top right decorative dot */
+  .dot {
+    position: absolute;
+    top: 80px;
+    right: 80px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: {{accentColor}};
+    opacity: 0;
+  }
+
+  /* --- Animations --- */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes barExpand {
+    from { width: 0; }
+    to   { width: 120px; }
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes dotFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .logo-wrap  { animation: fadeSlideUp 0.6s ease 0.3s forwards; }
+  .dot        { animation: dotFade 0.4s ease 0.5s forwards; }
+  .accent-bar { animation: barExpand 0.6s ease 0.7s forwards; }
+  .content    { animation: fadeSlideUp 0.8s ease 1.0s forwards; }
+  .cta        { animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) 2.0s forwards; }
+</style>
+</head>
+<body>
+<div id="stage"
+     data-composition-id="social-square"
+     data-start="0"
+     data-width="1080"
+     data-height="1080">
+
+  <!-- Background clip: full duration -->
+  <div class="bg-layer"
+       data-start="0"
+       data-duration="8"
+       data-track-index="0"></div>
+
+  <!-- Logo (hides itself if no src via onerror) -->
+  <div class="logo-wrap"
+       data-start="0"
+       data-duration="8"
+       data-track-index="1">
+    <img src="{{logoUrl}}" alt="Logo" onerror="this.parentElement.style.display='none'" />
+  </div>
+
+  <!-- Dot -->
+  <div class="dot"
+       data-start="0.5"
+       data-duration="7.5"
+       data-track-index="1"></div>
+
+  <!-- Accent bar -->
+  <div class="accent-bar"
+       data-start="0.7"
+       data-duration="7.3"
+       data-track-index="2"></div>
+
+  <!-- Main content -->
+  <div class="content"
+       data-start="1"
+       data-duration="7"
+       data-track-index="3">
+    <p class="headline">{{headline}}</p>
+    <p class="subtext">{{subtext}}</p>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta"
+       data-start="2"
+       data-duration="6"
+       data-track-index="4">{{ctaText}}</div>
+
+</div>
+</body>
+</html>

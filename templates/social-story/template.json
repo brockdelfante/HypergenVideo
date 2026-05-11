@@ -1,0 +1,17 @@
+{
+  "id": "social-story",
+  "name": "Social Story",
+  "version": "1.0.0",
+  "aspectRatio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "duration": 8,
+  "variables": {
+    "headline": { "type": "string", "default": "Big News" },
+    "body": { "type": "string", "default": "Tap to find out more about what we have been building." },
+    "bgColor": { "type": "string", "default": "#0f0f23" },
+    "accentColor": { "type": "string", "default": "#ec4899" },
+    "textColor": { "type": "string", "default": "#ffffff" },
+    "logoUrl": { "type": "string", "default": "" }
+  }
+}
