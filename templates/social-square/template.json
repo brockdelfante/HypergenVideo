@@ -1,0 +1,18 @@
+{
+  "id": "social-square",
+  "name": "Social Square",
+  "version": "1.0.0",
+  "aspectRatio": "1:1",
+  "width": 1080,
+  "height": 1080,
+  "duration": 8,
+  "variables": {
+    "headline": { "type": "string", "default": "Your Headline Here" },
+    "subtext": { "type": "string", "default": "A short supporting line" },
+    "bgColor": { "type": "string", "default": "#1e1b4b" },
+    "accentColor": { "type": "string", "default": "#6366f1" },
+    "textColor": { "type": "string", "default": "#ffffff" },
+    "ctaText": { "type": "string", "default": "Learn More" },
+    "logoUrl": { "type": "string", "default": "" }
+  }
+}

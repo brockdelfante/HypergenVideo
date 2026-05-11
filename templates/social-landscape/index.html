@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920" />
+<title>Social Landscape</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: {{bgColor}};
+  }
+
+  #stage {
+    width: 1920px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bg-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 1200px 800px at 30% 60%, {{accentColor}}33 0%, transparent 60%),
+      radial-gradient(ellipse 800px 600px at 90% 20%, {{accentColor}}1a 0%, transparent 60%);
+  }
+
+  /* Left accent stripe */
+  .stripe {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 12px;
+    background: {{accentColor}};
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  /* Tag / badge */
+  .tag {
+    position: absolute;
+    top: 100px;
+    left: 100px;
+    background: {{accentColor}};
+    color: {{textColor}};
+    font-size: 28px;
+    font-weight: 800;
+    padding: 14px 32px;
+    border-radius: 50px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  /* Headline */
+  .headline {
+    position: absolute;
+    left: 100px;
+    right: 700px;
+    top: 50%;
+    transform: translateY(calc(-50% + 30px));
+    font-size: 96px;
+    font-weight: 900;
+    color: {{textColor}};
+    line-height: 1.05;
+    letter-spacing: -2px;
+    opacity: 0;
+    word-break: break-word;
+  }
+
+  /* Subtext */
+  .subtext {
+    position: absolute;
+    left: 100px;
+    right: 700px;
+    bottom: 160px;
+    font-size: 36px;
+    color: {{textColor}};
+    opacity: 0;
+    line-height: 1.5;
+  }
+
+  /* Right panel */
+  .right-panel {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 560px;
+    background: {{accentColor}}1a;
+    border-left: 2px solid {{accentColor}}44;
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  /* Logo in right panel */
+  .logo-wrap {
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+  }
+  .logo-wrap img {
+    height: 120px;
+    width: auto;
+    max-width: 400px;
+    object-fit: contain;
+  }
+
+  /* Bottom bar */
+  .bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: {{accentColor}};
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  /* --- Animations --- */
+  @keyframes stripeDown { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes barExpand { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes slideRight { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes fadeRight { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes headlineIn { from { opacity: 0; transform: translateY(calc(-50% + 30px)); } to { opacity: 1; transform: translateY(-50%); } }
+  @keyframes subtextIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 0.75; transform: translateY(0); } }
+  @keyframes logoIn { from { opacity: 0; transform: translateY(calc(-50% + 20px)); } to { opacity: 1; transform: translateY(-50%); } }
+
+  .stripe       { animation: stripeDown 0.6s ease 0.2s forwards; }
+  .tag          { animation: slideRight 0.5s ease 0.5s forwards; }
+  .bottom-bar   { animation: barExpand 0.8s ease 0.8s forwards; }
+  .right-panel  { animation: fadeRight 0.6s ease 0.8s forwards; }
+  .headline     { animation: headlineIn 0.8s ease 1.0s forwards; }
+  .subtext      { animation: subtextIn 0.7s ease 1.8s forwards; }
+  .logo-wrap    { animation: logoIn 0.6s ease 1.4s forwards; }
+</style>
+</head>
+<body>
+<div id="stage"
+     data-composition-id="social-landscape"
+     data-start="0"
+     data-width="1920"
+     data-height="1080">
+
+  <div class="bg-glow" data-start="0" data-duration="8" data-track-index="0"></div>
+
+  <div class="stripe" data-start="0.2" data-duration="7.8" data-track-index="1"></div>
+
+  <div class="tag" data-start="0.5" data-duration="7.5" data-track-index="2">{{tagline}}</div>
+
+  <div class="bottom-bar" data-start="0.8" data-duration="7.2" data-track-index="2"></div>
+
+  <div class="right-panel" data-start="0.8" data-duration="7.2" data-track-index="3"></div>
+
+  <div class="headline" data-start="1.0" data-duration="7.0" data-track-index="4">{{headline}}</div>
+
+  <div class="subtext" data-start="1.8" data-duration="6.2" data-track-index="5">{{subtext}}</div>
+
+  <div class="logo-wrap" data-start="1.4" data-duration="6.6" data-track-index="6">
+    <img src="{{logoUrl}}" alt="Logo" onerror="this.parentElement.style.display='none'" />
+  </div>
+
+</div>
+</body>
+</html>
